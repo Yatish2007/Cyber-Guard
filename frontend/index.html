@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CyberGuard AI | Cyber Safety Platform</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=3">
+</head>
+
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <div class="brand"><span class="brand-icon">⌁</span><span>CyberGuard <b>AI</b></span></div>
+      <p class="side-label">PLATFORM</p>
+      <button class="nav active" data-page="analyzer">⌕ <span>Threat Analyzer</span></button>
+      <button class="nav" data-page="apk">▣ <span>APK Link Scanner</span></button>
+      <button class="nav" data-page="awareness">◈ <span>Awareness Hub</span></button>
+      <button class="nav" data-page="report">＋ <span>Report Cybercrime</span></button>
+      <div class="side-note"><span class="dot"></span> Cyber safety toolkit<br><small>Analysis is advisory, not a
+          guarantee.</small></div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <div class="eyebrow">CYBERSECURITY / PROTECTION</div>
+          <h1 id="page-title">Threat Analyzer</h1>
+        </div>
+        <div class="status"><span class="dot"></span> API connection <span id="api-status" role="status">checking…</span> <button id="health-retry" class="health-retry" type="button" aria-label="Recheck backend connection">↻</button></div>
+      </header>
+
+      <section class="page active" id="page-analyzer">
+        <div class="intro">
+          <div>
+            <p class="eyebrow">THREAT INTELLIGENCE</p>
+            <h2>Check before you trust.</h2>
+            <p>Analyze suspicious messages, URLs, digital-arrest calls and app-related warnings.</p>
+          </div>
+          <div class="hero-dragon" role="img" aria-label="Kali Linux dragon"></div>
+        </div>
+        <div class="overview"><div><small>01 / REPUTATION</small><strong>VirusTotal</strong><span>URL intelligence</span></div><div><small>02 / PROTECTION</small><strong>Safe Browsing</strong><span>Google threat checks</span></div><div><small>03 / INSPECTION</small><strong>HTML analysis</strong><span>Content and brand signals</span></div></div>
+        <div class="workspace"><div class="panel"><div class="section-label">01 / TARGET CONFIGURATION</div>
+          <div class="field-row"><label for="category">What do you want to analyze?</label>
+            <select id="category">
+              <option value="phishing">Phishing / SMS message</option>
+              <option value="url">Suspicious URL</option>
+              <option value="arrest">Digital arrest / fake authority call</option>
+              <option value="apk">APK / app-related message</option>
+            </select>
+          </div>
+          <label for="threat-input">Paste the message, link or details</label>
+          <textarea id="threat-input" rows="6" placeholder="Paste suspicious content here…"></textarea>
+          <div class="actions"><button class="btn primary" id="analyze-btn">Analyze threat →</button><button
+              class="btn secondary" id="sample-btn">Load sample</button></div>
+        </div><aside class="radar-panel" id="radar-panel"><div class="section-label">02 / SCAN ENGINE</div><div class="radar"><div class="radar-sweep"></div><i></i></div><strong id="scan-state" role="status">Ready to scan</strong><p id="scan-detail">Submit a target to begin analysis.</p><div class="radar-track"></div></aside></div>
+        <div id="analysis-result" class="result hidden" aria-live="polite"></div>
+        <div class="capabilities"><span>URL heuristics</span><span>Reputation checks</span><span>Webpage inspection</span></div><div class="notice"><b>Important:</b> A low-risk result does not prove something is safe. Do not share OTPs,
+          passwords or banking PINs.</div>
+      </section>
+
+      <section class="page" id="page-apk">
+        <div class="intro">
+          <div>
+            <p class="eyebrow">ANDROID APP SECURITY</p>
+            <h2>Inspect an APK link.</h2>
+            <p>Start with a download URL. You do not need to download the APK to your own device.</p>
+          </div>
+          <div class="shield">▣</div>
+        </div>
+        <div class="panel">
+          <div class="tabs"><button class="tab active" data-tab="link">Check APK link</button><button class="tab"
+              data-tab="upload">Upload for hash check</button></div>
+          <div id="apk-link-pane"><label for="apk-url">APK download URL</label><input id="apk-url" type="url"
+              placeholder="https://example.com/app.apk">
+            <p class="muted">The starter checks URL format and basic link indicators. It does not execute or download
+              the app.</p>
+            <button class="btn primary" id="scan-link-btn">Check link →</button>
+          </div>
+          <div id="apk-upload-pane" class="hidden"><label for="apk-file">Select an APK file</label><input id="apk-file"
+              type="file" accept=".apk,application/vnd.android.package-archive">
+            <p class="muted">Optional: upload an APK to calculate its SHA-256 hash. This starter does not run the app or
+              claim a malware verdict.</p>
+            <button class="btn primary" id="scan-file-btn">Calculate file hash →</button>
+          </div>
+          <div id="apk-result" class="result hidden" aria-live="polite"></div>
+        </div>
+        <div class="notice"><b>Privacy:</b> Uploaded files are processed temporarily for hashing and are not saved by
+          this starter backend.</div>
+      </section>
+
+      <section class="page" id="page-awareness">
+        <div class="intro">
+          <div>
+            <p class="eyebrow">LEARN / PREVENT</p>
+            <h2>Cyber Awareness Hub</h2>
+            <p>Recognize common tricks before they become incidents.</p>
+          </div>
+          <div class="shield">◈</div>
+        </div>
+        <div class="cards">
+          <article class="info-card"><span class="card-icon">☎</span>
+            <h3>Digital Arrest Scams</h3>
+            <p>Scammers impersonate police, CBI, customs or other officials and threaten people through calls or video
+              calls.</p>
+            <ul>
+              <li>Government agencies do not conduct arrests over video calls.</li>
+              <li>Never transfer money to prove your innocence.</li>
+              <li>End the call and independently verify through official channels.</li>
+            </ul>
+          </article>
+          <article class="info-card"><span class="card-icon">✉</span>
+            <h3>Phishing & Smishing</h3>
+            <p>Fraudulent emails and SMS messages try to steal passwords, OTPs or financial details.</p>
+            <ul>
+              <li>Check the sender and complete domain carefully.</li>
+              <li>Avoid urgent links and unexpected attachments.</li>
+              <li>Open the official website or app yourself.</li>
+            </ul>
+          </article>
+          <article class="info-card"><span class="card-icon">▣</span>
+            <h3>Malicious APKs</h3>
+            <p>Fake apps may request access to sensitive data or abuse accessibility and notification permissions.</p>
+            <ul>
+              <li>Install apps from trusted stores.</li>
+              <li>Review developer and requested permissions.</li>
+              <li>Do not install APKs sent by unknown contacts.</li>
+            </ul>
+          </article>
+          <article class="info-card"><span class="card-icon">◎</span>
+            <h3>Safe Digital Habits</h3>
+            <p>Small habits reduce the chance of account takeover and financial loss.</p>
+            <ul>
+              <li>Use unique passwords and multi-factor authentication.</li>
+              <li>Never reveal OTPs, PINs or recovery codes.</li>
+              <li>Keep your phone and applications updated.</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <section class="page" id="page-report">
+        <div class="intro">
+          <div>
+            <p class="eyebrow">INCIDENT SUPPORT</p>
+            <h2>Prepare a cybercrime complaint.</h2>
+            <p>Organize incident details and create a complaint draft for the official reporting portal.</p>
+          </div>
+          <div class="shield">＋</div>
+        </div>
+        <div class="panel">
+          <label for="incident-type">Incident type</label><select id="incident-type">
+            <option>Digital arrest scam</option>
+            <option>Financial fraud</option>
+            <option>Phishing / suspicious link</option>
+            <option>Fake police / government call</option>
+            <option>OTP fraud</option>
+            <option>Other cybercrime</option>
+          </select>
+          <label for="incident-date">Date of incident</label><input id="incident-date" type="date">
+          <label for="incident-details">What happened?</label><textarea id="incident-details" rows="5"
+            placeholder="Describe what happened in your own words."></textarea>
+          <label for="incident-contact">Suspicious phone number / URL / transaction reference (optional)</label><input
+            id="incident-contact" type="text" placeholder="Add relevant details; do not enter passwords or OTPs">
+          <div class="actions"><button class="btn primary" id="prepare-btn">Prepare complaint →</button></div>
+          <div id="complaint-result" class="result hidden" aria-live="polite"></div>
+        </div>
+        <div class="notice"><b>India:</b> For financial cyber fraud, call 1930 as soon as possible. You can also report
+          through <a href="https://cybercrime.gov.in/" target="_blank" rel="noopener">cybercrime.gov.in</a>. This
+          website prepares a draft; it does not directly submit a police complaint.</div>
+      </section>
+      <footer>CyberGuard AI · Interface v3 · Educational prototype · Always verify through official sources</footer>
+    </main>
+  </div>
+  <script src="app.js?v=3"></script>
+</body>
+
+</html>
