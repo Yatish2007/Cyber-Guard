@@ -1,4 +1,4 @@
-const API_BASE = "http://127.0.0.1:8000";
+const API_BASE = "https://cyber-guard-3dcc.onrender.com";
 const $ = (id) => document.getElementById(id);
 
 const titles = { analyzer: "Threat Analyzer", apk: "APK Link Scanner", awareness: "Cyber Awareness Hub", report: "Cybercrime Reporting Assistant" };
